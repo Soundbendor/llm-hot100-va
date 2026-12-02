@@ -1,0 +1,14 @@
+The LLM-Hot100-VA 32k data files in data/ (songs.csv, gpt_labels.csv, gpt_text.jsonl.gz, scores_2025.csv,
+lexicon_overrides.csv, prompts/) are licensed under the Creative Commons Attribution-NonCommercial 4.0 International
+License (CC BY-NC 4.0).
+Full text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Copyright (c) 2026 Isaac Brickner and Patrick J. Donnelly.
+
+Third-party material keeps its own terms:
+- The per-word valence, arousal and dominance values in gpt_text.jsonl.gz are from Warriner, Kuperman & Brysbaert (2013),
+  CC BY-NC-ND 3.0.
+- The GPT text was generated with OpenAI's API; OpenAI's terms apply.
+- Song titles, artist names and chart facts (first and last chart week, peak position, weeks on the chart) describe the
+  Billboard Hot 100. Billboard and Hot 100 are trademarks of Billboard Media, LLC; this dataset is not affiliated with or
+  endorsed by Billboard.

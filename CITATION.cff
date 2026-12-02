@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "LLM-Hot100-VA 32k: GPT-4o-mini valence and arousal labels for 31,606 Billboard Hot 100 songs"
+type: dataset
+version: 0.1.0
+date-released: 2026-12-01
+authors:
+  - family-names: Brickner
+    given-names: Isaac
+    affiliation: Oregon State University
+  - family-names: Donnelly
+    given-names: Patrick J.
+    affiliation: Oregon State University
+license: CC-BY-NC-4.0
+url: "https://www.soundbendor.org"
+abstract: >-
+  Valence and arousal labels from GPT-4o-mini for every song on the Billboard Hot 100 from August 1958 to December 2024,
+  given only title and artist, by three prompting methods (direct numbers, five words, paragraph) and lexicon scoring
+  with the Warriner et al. (2013) norms. Created for the 2025 Cascades Research Fellowship project "LLM Emotion
+  Prediction", Soundbendor Lab, Oregon State University.
+keywords: [music emotion recognition, valence, arousal, large language models, popular music, dataset]

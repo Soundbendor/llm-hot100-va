@@ -1,0 +1,57 @@
+word,candidates,note
+longing,yearn|yearning,"""longing"" is not in the norms"
+melancholic,melancholy,
+introspective,reflective|thoughtful,
+introspection,reflection,
+celebratory,celebration|celebrate,
+empowering,powerful|power,WordNet synonym picks the legal sense (authorize)
+empowered,powerful|power,WordNet synonym picks the legal sense (authorize)
+empowerment,power|powerful,WordNet synonym picks the legal sense (authorization)
+wistful,nostalgic|sad,
+wistfulness,nostalgia|sadness,
+resilience,resilient,
+exuberant,joyful|excited,WordNet synonym picks excessive
+exuberance,enthusiasm|joy,
+disillusioned,disappointed,
+disillusionment,disappointment,
+disenchanted,disappointed,
+unifying,unite|unity,
+flirtatious,flirty|flirt,
+empathetic,empathy,
+opulent,luxurious|luxury,WordNet synonym picks deluxe
+lighthearted,carefree|cheerful,
+playfulness,playful,WordNet synonym picks gaiety
+aspirational,aspiration|aspire,
+cathartic,relief|release,WordNet derivation picks evacuate
+catharsis,relief|release,WordNet derivation picks purge
+somber,gloomy|solemn,WordNet synonym picks drab
+sombre,gloomy|solemn,WordNet synonym picks drab
+transformative,transformation|transform,
+contemplative,reflective|thoughtful,
+pensive,reflective|thoughtful,
+boastful,brag|proud,WordNet synonym picks big
+braggadocious,brag|proud,
+cautionary,warning,WordNet synonym picks exemplary
+dreamlike,dreamy|dream,
+captivating,fascinating|charming,WordNet synonym picks capture
+heartwarming,warm|tender,
+enigmatic,mysterious|mystery,
+invigorating,refreshing|energize,
+desirous,desire,
+ethereal,heavenly|dreamy,WordNet synonym picks aerial
+irreverent,disrespectful|rude,
+devotional,devotion|devoted,
+unapologetic,bold|defiant,
+boisterous,rowdy|noisy|loud,WordNet synonym picks unruly
+escapist,escape,WordNet synonym picks dreamer
+restlessness,restless|impatience,
+relatable,familiar,
+devastated,heartbroken|devastate|destroyed,WordNet synonym picks waste
+futuristic,future,
+uninhibited,free|wild,WordNet similar picks earthy
+fervent,passionate|ardent,
+vivacious,lively|vibrant,
+prideful,proud|pride,WordNet synonym picks disdainful
+unrestrained,wild|free,WordNet synonym picks delirious
+unsettled,uneasy|restless,WordNet synonym picks faze
+wanderlust,adventure|travel,

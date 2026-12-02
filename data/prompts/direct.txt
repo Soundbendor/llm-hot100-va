@@ -1,0 +1,7 @@
+"
+        Based on your subjective understanding of music, estimate the emotional valence (positivity/negativity) and arousal (intensity/energy) for the song titled '{title}' by {artist}. Provide your estimate as two numbers between 0 and 1: one for valence and one for arousal. Use this format: Valence: X.XX, Arousal: X.XX. Please structure this response in JSON format like 
+        {
+            "valence": 0.7,
+            "arousal": 0.4
+        }
+        

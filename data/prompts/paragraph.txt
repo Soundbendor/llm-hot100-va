@@ -1,0 +1,24 @@
+
+        Task:
+        Analyze the song "{title}" by "{artist}". Your analysis should focus on the emotional content conveyed in the song. Examine elements like lyrics, melody, vocals, and instrumentation to identify the emotional depth and impact of the song. 
+        
+        Output:
+        Your output must be strictly in readable JSON format without any extra text:
+
+        {
+        "paragraph": "A detailed summary of the song's emotional themes, lyrical content, and musical arrangement.",
+        "reasons": [
+            "Reason 1: Explanation of how specific elements contribute to the emotions conveyed in the song.",
+            "Reason 2: Explanation of another element's contribution to the emotional resonance.",
+            "Reason 3: Further reasoning linked to a different aspect of the song.",
+            "Reason 4: Additional reasoning focusing on instrumental or vocal performance.",
+            "Reason 5: Any other aspect that enhances the song's emotional intensity."
+        ]
+        }
+
+        Requirements:
+        - The 'paragraph' field must summarize the song's emotional essence based on the analysis.
+        - The 'reasons' field must provide five specific explanations, each linked to a distinct contributing factor in the song.
+        - Avoid repetition across the reasons and ensure clarity in each explanation.
+        - If you do not have exact information, make an educated inference based on {artist}'s typical themes, vocal style, and musical composition.
+    
