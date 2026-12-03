@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite it as below."
+message: "If you use this dataset, please cite the paper whose design it follows."
 title: "LLM-Hot100-VA 32k: GPT-4o-mini valence and arousal labels for 31,606 Billboard Hot 100 songs"
 type: dataset
 version: 0.1.0
-date-released: 2026-12-01
+date-released: 2026-12-02
 authors:
-  - family-names: Brickner
-    given-names: Isaac
+  - family-names: Aamir
+    given-names: Janita
     affiliation: Oregon State University
   - family-names: Donnelly
     given-names: Patrick J.
@@ -16,6 +16,22 @@ url: "https://www.soundbendor.org"
 abstract: >-
   Valence and arousal labels from GPT-4o-mini for every song on the Billboard Hot 100 from August 1958 to December 2024,
   given only title and artist, by three prompting methods (direct numbers, five words, paragraph) and lexicon scoring
-  with the Warriner et al. (2013) norms. Created for the 2025 Cascades Research Fellowship project "LLM Emotion
-  Prediction", Soundbendor Lab, Oregon State University.
+  with the Warriner et al. (2013) norms, following the design of Aamir and Donnelly (EvoMUSART 2026).
 keywords: [music emotion recognition, valence, arousal, large language models, popular music, dataset]
+preferred-citation:
+  type: conference-paper
+  title: "Addressing Dataset Scarcity in Music Emotion Recognition with LLMs"
+  authors:
+    - family-names: Aamir
+      given-names: Janita
+    - family-names: Donnelly
+      given-names: Patrick J.
+  collection-title: "Artificial Intelligence in Music, Sound, Art and Design (EvoMUSART 2026)"
+  series: "Lecture Notes in Computer Science"
+  volume: 16523
+  start: 3
+  end: 20
+  year: 2026
+  publisher:
+    name: Springer
+  doi: "10.1007/978-3-032-24350-8_1"

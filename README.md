@@ -21,11 +21,9 @@ The words and texts are also scored with standard word norms.
 | Chart facts | First and last chart week, peak position, weeks on the chart |
 | License | Data CC BY-NC 4.0 · code MIT |
 
-The labels were created by Isaac Brickner for his 2025 Cascades Research Fellowship project *LLM Emotion Prediction*, at
-Oregon State University's Soundbendor Lab, advised by Patrick J. Donnelly:
-[video](https://www.youtube.com/watch?v=VKpTv3OJy1Y),
-[slides](https://www.soundbendor.org/assets/pdf/projects/2025-llm-emotion-prediction-slides.pdf),
-[poster](https://www.soundbendor.org/assets/pdf/projects/2025-llm-emotion-prediction-poster.pdf).
+The three methods follow the design of Aamir and Donnelly (EvoMUSART 2026), which used them on five human-labeled music
+emotion datasets (released as [LLM-MER-VA 23k](https://github.com/Soundbendor/llm-mer-va)). This dataset applies the same
+design to the whole Hot 100. If you use it, please [cite that paper](#citation).
 
 **Data:** everything is in [`data/`](data/) (50 MB).
 
@@ -51,7 +49,6 @@ All files are in [`data/`](data/).
 | `songs.csv` | 31,606 | `uid` (`hot100:<n>`, in order of chart debut), `title`, `artist`, the strings as sent to the model (`title_prompted`, `artist_prompted`), `first_week`, `last_week`, `peak`, `weeks_on_chart`, `case_duplicate_of` |
 | `gpt_labels.csv` | 126,424 | One row per song × method: `valence`, `arousal`, `dominance` on [0, 1], the raw values, `status`, `source` (`2025`, `2026` for a re-asked answer, or `2025+2026`), `n_words_matched` |
 | `gpt_text.jsonl.gz` | 31,606 | The model's text per song: `words`, `word_reasons`, `paragraph`, `paragraph_reasons`, and the matched norm lemmas behind each lexicon score (`words_scored` with per-word values, `reasons_matched`, `paragraph_matched`), and `rerun_2026` (which answers were re-asked) |
-| `scores_2025.csv` | 31,606 | The lexicon scores as first computed in 2025 (used by the project's poster and demo), for comparison |
 | `rerun_2026.csv` | 249 | The answers re-asked in 2026: `uid`, `method`, `status_2025`, the `model` snapshot and `system_fingerprint` the API reported, `time_utc`, `attempts` |
 | `lexicon_overrides.csv` | 56 | Hand-checked mappings for frequent words missing from the norms (see [Scoring](#scoring-the-words-and-texts)) |
 | `prompts/` | 3 | The three prompt templates, verbatim (`{title}`, `{artist}`), and the call settings |
@@ -129,19 +126,8 @@ For the reasons and paragraph, the scoring:
 - drops mentions of the song's own title and artist, so "I Can't Stop Loving You" doesn't score its own paragraph;
 - averages over all matches, counting repeats.
 
-### Changes from the 2025 scores
-The project's poster and the Hot 100 Emotion demo used scores computed in 2025. They are kept in `scores_2025.csv`. This
-release rescored everything:
-
-- **Lemmatizer losses fixed.** Some words were lost in 2025. The lemmatizer turned "unwavering" into "unwavere", and frequent
-  words missing from the norms, such as "longing", "introspective" and "celebratory", were dropped. Now about 26,600 uses
-  in the five-word answers are matched through the override table.
-- **Title-only paragraphs.** For 235 songs the model's 2025 "paragraph" was only the song title, and the title's words were
-  scored. Those paragraphs, and 10 missing answers, were re-asked in 2026 (see [Re-asked answers](#re-asked-answers)).
-- **Title and artist words no longer count.** In 2025, the words of a song's own title and artist inside its paragraph
-  were scored too.
-- **Effect:** on the same model answers (`source` `2025`), the new scores correlate with the 2025 ones at r = 0.93–0.995
-  (words valence 0.95, arousal 0.93; paragraph 0.98 and 0.95; reasons 0.995 and 0.98).
+The override table matters: about 26,600 uses in the five-word answers (for example "longing", "introspective",
+"celebratory") would otherwise be lost or matched through a wrong-sense synonym.
 
 ## Trends by decade
 
@@ -204,12 +190,6 @@ from the article's supplementary material.
 - 249 answers (0.2%) were collected in December 2026, not 2025 (`source`).
 - OpenAI's terms apply to the model outputs.
 
-## Related work
-
-- J. Aamir and P. J. Donnelly. "Addressing Dataset Scarcity in Music Emotion Recognition with LLMs." EvoMUSART 2026,
-  LNCS 16523, pp. 3–20. doi:[10.1007/978-3-032-24350-8_1](https://doi.org/10.1007/978-3-032-24350-8_1). The same
-  three-method design with GPT-3.5 on five human-labeled datasets; its labels are released as LLM-MER-VA 23k.
-
 ## License
 
 - **Data:** CC BY-NC 4.0 (`LICENSE-DATA`).
@@ -219,10 +199,18 @@ The per-word values in `gpt_text.jsonl.gz` are Warriner et al. norms (CC BY-NC-N
 
 ## Citation
 
-Cite this dataset (`CITATION.cff`) and the word norms:
+If you use this dataset, please cite the paper whose design it follows, and the word norms:
 
+- J. Aamir and P. J. Donnelly. "Addressing Dataset Scarcity in Music Emotion Recognition with LLMs." EvoMUSART 2026,
+  LNCS 16523, pp. 3–20. doi:[10.1007/978-3-032-24350-8_1](https://doi.org/10.1007/978-3-032-24350-8_1).
 - **Warriner norms:** A. B. Warriner, V. Kuperman, M. Brysbaert. "Norms of valence, arousal, and dominance for 13,915
   English lemmas." *Behavior Research Methods* 45(4), 2013.
+
+## Acknowledgments
+
+The labels were collected by Isaac Brickner during his 2025 Cascades Research Fellowship at Oregon State University,
+working with Janita Aamir on her design. His symposium poster, *LLM Emotion Prediction*, is
+[here](https://www.soundbendor.org/assets/pdf/projects/2025-llm-emotion-prediction-poster.pdf).
 
 ## Contact
 

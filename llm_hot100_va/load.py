@@ -1,4 +1,4 @@
-"""Readers for the release tables. `root` is the folder holding songs.csv, gpt_labels.csv, scores_2025.csv and
+"""Readers for the release tables. `root` is the folder holding songs.csv, gpt_labels.csv and
 gpt_text.jsonl.gz (the repository's data/ folder)."""
 import gzip
 import json
@@ -16,11 +16,6 @@ def load_songs(root):
 
 def load_gpt_labels(root):
     return pd.read_csv(Path(root) / "gpt_labels.csv", dtype={"n_words_matched": "Int64"})
-
-
-def load_scores_2025(root):
-    """The lexicon scores as computed in 2025 (used by the Hot 100 Emotion demo), one row per song."""
-    return pd.read_csv(Path(root) / "scores_2025.csv")
 
 
 def load_gpt_text(root):

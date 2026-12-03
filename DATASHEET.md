@@ -6,8 +6,8 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
 - **Purpose.** Human emotion ratings exist for only a few thousand songs. The question was whether a large language model
   can give valence and arousal labels for a whole chart history, so emotion trends in popular music can be studied at that
   scale.
-- **Creators.** Isaac Brickner (Cascades Research Fellowship 2025) and Patrick J. Donnelly, Soundbendor Lab, Oregon State
-  University.
+- **Creators.** Janita Aamir and Patrick J. Donnelly, Soundbendor Lab, Oregon State University. The design follows Aamir
+  and Donnelly (EvoMUSART 2026). The labels were collected by Isaac Brickner (Cascades Research Fellowship 2025).
 
 ## Composition
 - **Instances.** 31,606 songs: every distinct title–artist pair on the weekly Billboard Hot 100 from 1958-08-06 to
@@ -42,11 +42,10 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
   `gpt-4o-mini-2024-07-18`. The rows are marked `source` = `2026`, with details in `rerun_2026.csv`.
 - **Chart data.** A weekly Hot 100 table scraped from billboard.com for the project. Who scraped it isn't recorded. Only
   per-song summaries are released.
-- **Lexicon scoring (2026).** Words are looked up in Warriner et al. (2013) (`V.Mean.Sum`, `A.Mean.Sum`, `D.Mean.Sum`) and
+- **Lexicon scoring.** Words are looked up in Warriner et al. (2013) (`V.Mean.Sum`, `A.Mean.Sum`, `D.Mean.Sum`) and
   rescaled (x − 1) / 8. Each lookup goes through the lowercased word, then the spaCy 3.8 lemma, then the hand-checked
   overrides (`lexicon_overrides.csv`), then the WordNet lemma. Five-word answers that are still missing get WordNet
-  fallbacks. The reasons and paragraph are scored on content words only, without the song's own title and artist. The
-  2025 scores are kept in `scores_2025.csv`.
+  fallbacks. The reasons and paragraph are scored on content words only, without the song's own title and artist.
 - **Human subjects.** No data were collected from people.
 
 ## Preprocessing
