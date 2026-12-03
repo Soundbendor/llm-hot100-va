@@ -17,7 +17,8 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
   - First and last chart week, peak position, weeks on the chart.
   - Valence, arousal and (lexicon methods) dominance.
   - The model's words, reasons and paragraph, and the norm lemmas behind each score.
-  - No audio, no lyrics, no weekly chart tables, no images, no personal data.
+  - No audio, no lyrics files, no weekly chart tables, no images, no personal data. The model's text occasionally quotes
+    a lyric line (17 quotes, one line each).
 - **Missing values.** None. 249 answers that were unusable or incomplete in 2025 were re-asked in 2026 (see Collection).
 - **Duplicates.** Three songs appear twice with different capitalization of the artist name, as charted. They are flagged
   by `case_duplicate_of`.
@@ -51,7 +52,7 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
 ## Preprocessing
 - Responses were parsed as JSON in 2025. Statuses are recorded per row.
 - Commas restored in titles and artists, with the strings as sent kept alongside.
-- Quoted spans of six or more words, other than titles, were replaced with `[lyrics removed]` (17 spans).
+- The model's text is kept as written, including its quotes of lyric lines.
 
 ## Uses
 - **Intended.**

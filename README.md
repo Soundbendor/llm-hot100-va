@@ -30,7 +30,8 @@ Oregon State University's Soundbendor Lab, advised by Patrick J. Donnelly:
 **Data:** everything is in [`data/`](data/) (50 MB).
 
 > Billboard® and Hot 100® are trademarks of Billboard Media, LLC. This dataset is not affiliated with or endorsed by
-> Billboard. It contains no Billboard images, no weekly chart tables and no lyrics.
+> Billboard. It contains no Billboard images, no weekly chart tables and no lyrics files; the model's text sometimes
+> quotes a line.
 
 ### An example: "I Can't Stop Loving You" by Ray Charles (No. 1, 1962)
 
@@ -172,8 +173,8 @@ The model rates Hot 100 songs as steadily more energetic since the 1960s, and le
 - **Near-duplicates.** Three songs appear twice with different capitalization of the artist ("BossMan Dlow"/"BossMan
   DLow", "JENNIE"/"Jennie"), as Billboard listed them. Each was labeled separately. `case_duplicate_of` points the later row to
   the earlier one.
-- **Lyrics.** The model sometimes quoted lyrics. Every quoted span of six or more words, other than titles, is replaced with
-  `[lyrics removed]` (17 spans). The labels were computed before this step.
+- **Lyrics.** The model's text is kept as written, including its occasional quotes of lyric lines: 17 quoted spans of six or
+  more words other than titles, each a single line of at most ten words. Some may be misquoted or invented.
 
 ## Using the data
 
