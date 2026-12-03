@@ -29,11 +29,9 @@ def load_gpt_text(root):
 
 
 def wide(root, dims=("valence", "arousal")):
-    """One row per song: chart summary plus <method>_<dim> for each method. Only usable labels are kept
-    (status answered or partial); everything else is NaN."""
+    """One row per song: chart summary plus <method>_<dim> for each method."""
     s = load_songs(root)
     g = load_gpt_labels(root)
-    g = g[g.status.isin(["answered", "partial"])]
     g = g.pivot(index="uid", columns="method", values=list(dims))
     g.columns = [f"{m}_{d}" for d, m in g.columns]
     return s.merge(g.reset_index(), on="uid", how="left")

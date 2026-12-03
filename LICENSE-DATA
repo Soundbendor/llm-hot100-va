@@ -1,4 +1,4 @@
-The LLM-Hot100-VA 32k data files in data/ (songs.csv, gpt_labels.csv, gpt_text.jsonl.gz, rerun_2026.csv,
+The LLM-Hot100-VA 32k data files in data/ (songs.csv, gpt_labels.csv, gpt_text.jsonl.gz,
 lexicon_overrides.csv, prompts/) are licensed under the Creative Commons Attribution-NonCommercial 4.0 International
 License (CC BY-NC 4.0).
 Full text: https://creativecommons.org/licenses/by-nc/4.0/legalcode

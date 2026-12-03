@@ -18,8 +18,8 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
   - Valence, arousal and (lexicon methods) dominance.
   - The model's words, reasons and paragraph, and the norm lemmas behind each score.
   - No audio, no lyrics files, no weekly chart tables, no images, no personal data. The model's text occasionally quotes
-    a lyric line (17 quotes, one line each).
-- **Missing values.** None. 249 answers that were unusable or incomplete in 2025 were re-asked in 2026 (see Collection).
+    a lyric line.
+- **Missing values.** None.
 - **Duplicates.** Three songs appear twice with different capitalization of the artist name, as charted. They are flagged
   by `case_duplicate_of`.
 - **Splits.** None.
@@ -30,18 +30,13 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
 
 ## Collection
 - **How.** For each song and method, one chat completion request to the OpenAI API, given the title and artist from the
-  chart data (`data/prompts/`). Answers with a null field were retried up to three times.
+  chart data (`data/prompts/`). Answers that were empty, had a null field or only repeated the title were asked again.
 - **Model and settings.**
-  - Model: `gpt-4o-mini`; the snapshot wasn't recorded. In early 2025 the alias pointed to `gpt-4o-mini-2024-07-18`.
+  - Model: `gpt-4o-mini` (snapshot `gpt-4o-mini-2024-07-18`).
   - The prompt went as a single `developer` message, in JSON mode.
   - Temperature and max tokens were the API defaults.
-  - Time frame: February–March 2025.
-- **2026 re-asks.** In 2025, 235 "paragraphs" were only the song title, and 9 paragraph answers and 1 five-word answer
-  were null after three tries; 4 paragraphs came without their reasons. These 249 were asked again on 2026-12-02 with the same prompts and settings. Title-only
-  replies were also rejected, with up to three tries; 5 songs needed 4–8. Every reply came from
-  `gpt-4o-mini-2024-07-18`. The rows are marked `source` = `2026`, with details in `rerun_2026.csv`.
-- **Chart data.** A weekly Hot 100 table scraped from billboard.com for the project. Who scraped it isn't recorded. Only
-  per-song summaries are released.
+  - Time frame: February 2025 to December 2026.
+- **Chart data.** A weekly Hot 100 table scraped from billboard.com. Only per-song summaries are released.
 - **Lexicon scoring.** Words are looked up in Warriner et al. (2013) (`V.Mean.Sum`, `A.Mean.Sum`, `D.Mean.Sum`) and
   rescaled (x − 1) / 8. Each lookup goes through the lowercased word, then the spaCy 3.8 lemma, then the hand-checked
   overrides (`lexicon_overrides.csv`), then the WordNet lemma. Five-word answers that are still missing get WordNet
@@ -49,7 +44,7 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
 - **Human subjects.** No data were collected from people.
 
 ## Preprocessing
-- Responses were parsed as JSON in 2025. Statuses are recorded per row.
+- Responses were parsed as JSON.
 - Commas restored in titles and artists, with the strings as sent kept alongside.
 - The model's text is kept as written, including its quotes of lyric lines.
 

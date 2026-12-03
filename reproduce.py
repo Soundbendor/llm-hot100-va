@@ -12,7 +12,7 @@ root = sys.argv[1] if len(sys.argv) > 1 else "data"
 pd.set_option("display.width", 160)
 pd.set_option("display.max_columns", 20)
 g = load_gpt_labels(root)
-print("== Label status by method\n", g.groupby(["method", "status"]).size().unstack(fill_value=0).loc[METHODS], "\n")
+print("== Labels per method\n", g.groupby("method").valence.count().loc[METHODS].to_string(), "\n")
 
 w = wide(root)
 cols = [f"{m}_{d}" for d in ("valence", "arousal") for m in METHODS]
@@ -27,6 +27,3 @@ for label, sub in [("all songs", w), ("top 10 hits (peak <= 10)", w[w.peak <= 10
                                   direct_arousal=("direct_arousal", "mean"), words_valence=("words_valence", "mean"),
                                   words_arousal=("words_arousal", "mean"))
     print(f"== By decade of chart debut, {label}\n", t.round(3), "\n")
-
-print("== Re-asked in 2026 (rows by method and source)\n",
-      g.groupby(["method", "source"]).size().unstack(fill_value=0).loc[METHODS])

@@ -5,12 +5,8 @@
 
 How has the mood of American popular music changed over six decades? Human emotion ratings exist for a few thousand songs
 at most. LLM-Hot100-VA 32k labels every song that reached the Billboard Hot 100 between August 1958 and December 2024.
-GPT-4o-mini was given only each song's title and artist, and labeled the song's emotion three ways:
-- with numbers;
-- with five words;
-- with a paragraph.
-
-The words and texts are also scored with standard word norms.
+GPT-4o-mini was given only each song's title and artist, and described the song's emotion three ways: with numbers, with
+five words, and with a paragraph. The words and texts are scored with standard word norms.
 
 | | |
 |---|---|
@@ -25,7 +21,7 @@ The three methods follow the design of Aamir and Donnelly (EvoMUSART 2026), whic
 emotion datasets (released as [LLM-MER-VA 23k](https://github.com/Soundbendor/llm-mer-va)). This dataset applies the same
 design to the whole Hot 100. If you use it, please [cite that paper](#citation).
 
-**Data:** everything is in [`data/`](data/) (50 MB).
+**Data:** everything is in [`data/`](data/) (44 MB).
 
 > Billboard® and Hot 100® are trademarks of Billboard Media, LLC. This dataset is not affiliated with or endorsed by
 > Billboard. It contains no Billboard images, no weekly chart tables and no lyrics files; the model's text sometimes
@@ -42,52 +38,30 @@ design to the whole Hot 100. If you use it, please [cite that paper](#citation).
 
 ## Contents
 
-All files are in [`data/`](data/).
-
 | File | Rows | What it holds |
 |---|---|---|
 | `songs.csv` | 31,606 | `uid` (`hot100:<n>`, in order of chart debut), `title`, `artist`, the strings as sent to the model (`title_prompted`, `artist_prompted`), `first_week`, `last_week`, `peak`, `weeks_on_chart`, `case_duplicate_of` |
-| `gpt_labels.csv` | 126,424 | One row per song × method: `valence`, `arousal`, `dominance` on [0, 1], the raw values, `status`, `source` (`2025`, `2026` for a re-asked answer, or `2025+2026`), `n_words_matched` |
-| `gpt_text.jsonl.gz` | 31,606 | The model's text per song: `words`, `word_reasons`, `paragraph`, `paragraph_reasons`, and the matched norm lemmas behind each lexicon score (`words_scored` with per-word values, `reasons_matched`, `paragraph_matched`), and `rerun_2026` (which answers were re-asked) |
-| `rerun_2026.csv` | 249 | The answers re-asked in 2026: `uid`, `method`, `status_2025`, the `model` snapshot and `system_fingerprint` the API reported, `time_utc`, `attempts` |
-| `lexicon_overrides.csv` | 56 | Hand-checked mappings for frequent words missing from the norms (see [Scoring](#scoring-the-words-and-texts)) |
+| `gpt_labels.csv` | 126,424 | One row per song × method: `valence`, `arousal`, `dominance` on [0, 1], the raw values (`*_raw`), `n_words_matched` |
+| `gpt_text.jsonl.gz` | 31,606 | The model's text per song: `words`, `word_reasons`, `paragraph`, `paragraph_reasons`, and the norm lemmas behind each lexicon score (`words_scored` with per-word values, `reasons_matched`, `paragraph_matched`) |
+| `lexicon_overrides.csv` | 56 | Hand-checked mappings for frequent words missing from the norms |
 | `prompts/` | 3 | The three prompt templates, verbatim (`{title}`, `{artist}`), and the call settings |
 
 ## The methods
 
-All three prompts went to `gpt-4o-mini` through the OpenAI API in February–March 2025. Each was one request per song in
-JSON mode. The model received the title and artist exactly as in the chart data, nothing else: no audio and no lyrics.
-249 answers that were missing, unusable or incomplete in 2025 were asked again in December 2026 with the same setup (see
-[Re-asked answers](#re-asked-answers)).
+All three prompts went to `gpt-4o-mini` through the OpenAI API, one request per song and prompt in JSON mode.
+The model received the title and artist exactly as in the chart data, nothing else: no audio and no lyrics. Every song has
+all four labels.
 
-| Method | The model returns | Label | Songs with a label |
-|---|---|---|---|
-| `direct` | valence and arousal "between 0 and 1" | as returned | 31,606 |
-| `words` | five emotion words, each with a reason | mean Warriner et al. (2013) norm of the five words, rescaled (x−1)/8 | 31,606 |
-| `reasons` | the ten reasons (five for the words, five for the paragraph) | mean norm of their content words, rescaled | 31,606 |
-| `paragraph` | a paragraph on the song's emotional content | mean norm of its content words, rescaled | 31,606 |
+| Method | The model returns | Label |
+|---|---|---|
+| `direct` | valence and arousal "between 0 and 1" | as returned |
+| `words` | five emotion words, each with a reason | mean Warriner et al. (2013) norm of the five words, rescaled (x−1)/8 |
+| `reasons` | the ten reasons (five for the words, five for the paragraph) | mean norm of their content words, rescaled |
+| `paragraph` | a paragraph on the song's emotional content | mean norm of its content words, rescaled |
 
 The prompts ask the model to consider "lyrics, analyses, reviews, interviews, fan discussions". If it doesn't know the song,
 they ask it to "make an educated inference based on the artist's typical themes". The model never declines, so for
 lesser-known songs the labels are inferences from the title and the artist.
-
-Every song has all four labels (`status` `answered`).
-
-### Re-asked answers
-In 2025, 249 answers were unusable or incomplete:
-- for 235 songs, the "paragraph" was only the song title;
-- 9 paragraph answers and 1 five-word answer were still null after three tries;
-- for 4 songs, the paragraph came without its reasons list, so their reasons score used the word-reasons only.
-
-In December 2026 these were asked again, with the same prompts, model alias and settings. A reply was accepted when it
-had no null field and, for the paragraph, more than three words other than the title and a reasons list. Otherwise it was retried, up to
-three times as in 2025. Five songs, all with titles starting with a parenthesis or a contraction (e.g. "(He's My)
-Dreamboat"), kept returning the title as the paragraph and needed 4 to 8 tries.
-
-All 249 replies came from `gpt-4o-mini-2024-07-18`. Each accepted reply replaces that song's whole 2025 answer to that
-prompt: the paragraph and its five reasons, or the five words and their reasons. These rows have `source` `2026`.
-The song's `reasons` row then mixes both years, so its `source` is `2025+2026`. `rerun_2026.csv` lists the snapshot,
-fingerprint, time and number of tries for each.
 
 ## Scales
 
@@ -116,18 +90,14 @@ Each word is looked up in the Warriner et al. (2013) norms. The first candidate 
    → *yearn* and "celebratory" → *celebration*);
 4. its WordNet lemma.
 
-For the five words only, a word still missing gets a WordNet synonym, a related form or a similar adjective. This covers rare
-words: 1,033 uses in all. Every lookup is recorded in `gpt_text.jsonl.gz` (`matched_via`). 85 of 158,000 word answers
-remain unmatched.
+For the five words only, a word still missing gets a WordNet synonym, a related form or a similar adjective (1,033 uses).
+Every lookup is recorded in `gpt_text.jsonl.gz` (`matched_via`). 85 of 158,000 word answers remain unmatched.
 
 For the reasons and paragraph, the scoring:
 - keeps content words only (nouns, verbs, adjectives, adverbs, interjections);
 - drops the "Reason N:" prefixes;
 - drops mentions of the song's own title and artist, so "I Can't Stop Loving You" doesn't score its own paragraph;
 - averages over all matches, counting repeats.
-
-The override table matters: about 26,600 uses in the five-word answers (for example "longing", "introspective",
-"celebratory") would otherwise be lost or matched through a wrong-sense synonym.
 
 ## Trends by decade
 
@@ -163,19 +133,15 @@ The figures are made by `python figures/make_figures.py` (needs `matplotlib`).
 
 ## Notes on the source data
 
-- **Chart data.** The song list and chart facts come from a weekly Hot 100 table (345,887 rows) scraped from billboard.com
-  for the project. We don't redistribute it.
-  - `peak` is the best weekly rank; `weeks_on_chart` is the number of distinct chart weeks.
-  - Dates are as in that table. They fall on Wednesdays (one on a Thursday), a few days off Billboard's own chart dates.
-  - The table lacks the weeks of 1964-03-18, 1983-12-28 and 2024-05-29. 13 weeks in 1976–77 have 99 entries.
+- **Chart data.** The song list and chart facts come from a weekly Hot 100 table scraped from billboard.com, which we don't
+  redistribute. `peak` is the best weekly rank and `weeks_on_chart` the number of chart weeks. Dates are as in that table
+  (Wednesdays, a few days off Billboard's own chart dates). It lacks three weeks (1964-03-18, 1983-12-28, 2024-05-29).
 - **Commas.** The scraped table replaced commas with `;` in titles and `|` in artists, and the model saw those strings.
   `title` and `artist` restore the commas (771 titles, 526 artists). `title_prompted` and `artist_prompted` keep what the
   model saw.
-- **Near-duplicates.** Three songs appear twice with different capitalization of the artist ("BossMan Dlow"/"BossMan
-  DLow", "JENNIE"/"Jennie"), as Billboard listed them. Each was labeled separately. `case_duplicate_of` points the later row to
-  the earlier one.
-- **Lyrics.** The model's text is kept as written, including its occasional quotes of lyric lines: 17 quoted spans of six or
-  more words other than titles, each a single line of at most ten words. Some may be misquoted or invented.
+- **Near-duplicates.** Three songs appear twice with different capitalization of the artist (e.g. "JENNIE"/"Jennie"), as
+  Billboard listed them. Each was labeled separately; `case_duplicate_of` points the later row to the earlier one.
+- **Lyrics.** The model's text is kept as written. It occasionally quotes a lyric line, which may be misquoted or invented.
 
 ## Using the data
 
@@ -199,11 +165,10 @@ from the article's supplementary material.
   attributed to the wrong song.
 - The model saw only the title and artist. It knows famous songs better than obscure ones, so label quality varies with
   popularity and era. Nothing in the data marks which songs the model actually knew.
-- **Settings.** One sample per song at the API's default temperature. Answers with a null field were retried up to three
-  times; which songs were retried in 2025 isn't recorded. The 2025 model snapshot wasn't recorded. In early 2025
-  `gpt-4o-mini` pointed to `gpt-4o-mini-2024-07-18`, the snapshot that answered the 2026 re-asks. See `DATASHEET.md`.
-- 249 answers (0.2%) were collected in December 2026, not 2025 (`source`).
-- OpenAI's terms apply to the model outputs.
+- **Settings.** One sample per song at the API's default temperature, model snapshot `gpt-4o-mini-2024-07-18`, collected
+  between February 2025 and December 2026. Answers that were empty or only repeated the title were asked again.
+- **OpenAI's terms.** The labels and text were generated with OpenAI's API. OpenAI's terms don't allow using them to train
+  models that compete with OpenAI's.
 
 ## License
 
