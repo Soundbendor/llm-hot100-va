@@ -131,6 +131,11 @@ The override table matters: about 26,600 uses in the five-word answers (for exam
 
 ## Trends by decade
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/trend-dark.png">
+  <img src="figures/trend-light.png" alt="Line chart: mean direct valence and arousal by year of chart debut, 1958-2024. Arousal rises from about 0.51 to 0.63; valence stays near 0.64-0.69 until falling to about 0.60 after 2015." width="100%">
+</picture>
+
 Mean direct labels by decade of chart debut (`python reproduce.py data`):
 
 | Decade | Songs | Valence | Arousal |
@@ -145,6 +150,16 @@ Mean direct labels by decade of chart debut (`python reproduce.py data`):
 | 2020s | 3,167 | 0.600 | 0.628 |
 
 The model rates Hot 100 songs as steadily more energetic since the 1960s, and less positive in the 2020s.
+
+The five-word answers show the shift in vocabulary. In the 1960s, "nostalgic" appears for 69% of songs. In the 2020s the
+top words are "vulnerable", "nostalgic" and "reflective", and "confident" and "defiant" enter the top ten.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/words-dark.png">
+  <img src="figures/words-light.png" alt="Bar charts of the ten most common emotion words, 1960s vs. 2020s. 1960s: nostalgic 69%, yearning 35%, hopeful 31%. 2020s: vulnerable 36%, nostalgic 35%, reflective 32%." width="100%">
+</picture>
+
+The figures are made by `python figures/make_figures.py` (needs `matplotlib`).
 
 ## Notes on the source data
 
