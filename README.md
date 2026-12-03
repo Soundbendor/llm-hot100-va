@@ -22,6 +22,7 @@ emotion datasets (released as [LLM-MER-VA 23k](https://github.com/Soundbendor/ll
 design to the whole Hot 100. If you use it, please [cite that paper](#citation).
 
 **Data:** everything is in [`data/`](data/) (44 MB).
+**Explore:** browse songs, trends and the model's words in the [Hot 100 Emotion Explorer](https://hot100-emotion.streamlit.app/).
 
 > Billboard® and Hot 100® are trademarks of Billboard Media, LLC. This dataset is not affiliated with or endorsed by
 > Billboard. It contains no Billboard images, no weekly chart tables and no lyrics files; the model's text sometimes
